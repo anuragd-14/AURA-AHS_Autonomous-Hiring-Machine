@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Hiring System</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Autonomous Hiring System</h1>
+            <p>Component 2 & 4 Execution Engine. Upload your applicant data (CSV, PDF, Docx, or JPG) to instantly detect copy-rings and rank applicants.</p>
+        </header>
+
+        <section class="upload-section">
+            <div id="drop-zone" class="drop-zone glass-card">
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <h3>Drag & Drop your file here</h3>
+                <p>Supports .csv, .xlsx, .pdf, .docx, .jpg</p>
+                <input type="file" id="file-input" hidden>
+                <button class="btn primary-btn" onclick="document.getElementById('file-input').click()">Browse Files</button>
+            </div>
+        </section>
+
+        <section id="processing-view" class="hidden">
+            <div class="glass-card processing-card">
+                <div class="spinner"></div>
+                <h3 id="loading-text">Engaging Matrix...</h3>
+                <p>Running Anti-Cheat & Intelligence Pipelines</p>
+            </div>
+        </section>
+
+        <section id="results-section" class="hidden">
+            <div class="glass-card results-view">
+                <div class="results-header">
+                    <h2>Analysis Complete</h2>
+                </div>
+                <p id="results-meta" class="meta-tag">Processed candidates successfully.</p>
+                
+                <div class="pdf-container">
+                    <iframe id="pdf-viewer" width="100%" height="600px" style="border: none; border-radius: 12px; background-color: #2d3748;"></iframe>
+                </div>
+                <div style="text-align: center; margin-top: 1.5rem; margin-bottom: 3rem;">
+                    <button id="download-btn" class="btn success-btn">
+                        Download Full PDF Report
+                    </button>
+                </div>
+
+                <!-- RAG Semantic Interface -->
+                <div class="rag-chat-container">
+                    <div class="chat-header">
+                        <h3>💬 RAG Semantic Database Chat</h3>
+                        <p>Ask a question to instantly scan and retrieve candidate profiles (e.g. "Who has experience with Docker?")</p>
+                    </div>
+                    <div class="chat-history" id="chat-history">
+                        <div class="message system-message">System: LLM Generation Offline (API Key required). Initializing local ChromaDB and Sentence-Transformers Vector Retrieval mode.</div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chat-query" placeholder="Ask your hiring database...">
+                        <button id="chat-send-btn" class="btn primary-btn">Search Query</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

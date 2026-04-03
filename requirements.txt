@@ -1,0 +1,17 @@
+pandas
+scikit-learn
+requests
+numpy
+fastapi
+uvicorn
+python-multipart
+openpyxl
+PyPDF2
+python-docx
+pytesseract
+Pillow
+reportlab
+playwright
+chromadb
+sentence-transformers
+langchain-huggingface
